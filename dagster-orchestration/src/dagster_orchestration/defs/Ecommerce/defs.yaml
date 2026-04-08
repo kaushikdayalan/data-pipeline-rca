@@ -1,0 +1,26 @@
+type: dagster_orchestration.components.ecommerce.Ecommerce
+
+attributes:
+  catalog: data_pipeline
+  schema: bronze
+  save_path: /tmp/bronze
+  sources: 
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/users.csv
+      table_name: users
+    
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/events.csv
+      table_name: events
+    
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/orders.csv
+      table_name: orders
+    
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/products.csv
+      table_name: products
+    
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/reviews.csv
+      table_name: reviews
+
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/order_items.csv
+      table_name: order_items
+
+    
