@@ -3,7 +3,7 @@ type: dagster_orchestration.components.ecommerce.Ecommerce
 attributes:
   catalog: data_pipeline
   schema: bronze
-  save_path: /tmp/bronze
+  save_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/data_lake/bronze/tables
   sources: 
     - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/users.csv
       table_name: users
