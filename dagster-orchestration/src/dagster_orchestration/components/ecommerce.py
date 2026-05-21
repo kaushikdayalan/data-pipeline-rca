@@ -15,7 +15,7 @@ class Sources(dg.Model):
 class Ecommerce(dg.Component, dg.Model, dg.Resolvable):
     sources: list[Sources]
     catalog: str
-    schema: str
+    schema_name: str
     save_path: str
 
     def build_defs(self, context: dg.ComponentLoadContext) -> dg.Definitions:
@@ -31,7 +31,7 @@ class Ecommerce(dg.Component, dg.Model, dg.Resolvable):
         @dg.asset(name=source.table_name, group_name="bronze")
         def ingest(context: dg.AssetExecutionContext) -> dg.MaterializeResult:
             table_save_path = f"{self.save_path}/{source.table_name}"
-            table_name = f"{self.catalog}.{self.schema}.{source.table_name}"
+            table_name = f"{self.catalog}.{self.schema_name}.{source.table_name}"
 
             df = read_csv(
                 path=source.source_path,

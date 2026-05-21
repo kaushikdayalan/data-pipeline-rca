@@ -35,4 +35,8 @@ class UserTransform:
         )
         valid_df = validated.filter("is_valid").drop("is_valid")
         invalid_df = validated.filter("NOT is_valid").drop("is_valid")
+
+        if invalid_df.count() > 0:
+            raise ValueError("Validation failed in users.")
+
         return valid_df, invalid_df

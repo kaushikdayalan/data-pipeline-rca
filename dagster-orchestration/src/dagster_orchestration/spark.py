@@ -19,6 +19,12 @@ def local_spark_resource():
         )
         .config("spark.sql.catalog.data_pipeline.uri", "http://localhost:8080")
         .config("spark.sql.catalog.data_pipeline.token", "")
+        .config(
+            "spark.sql.catalog.data_pipeline_error",
+            "io.unitycatalog.spark.UCSingleCatalog",
+        )
+        .config("spark.sql.catalog.data_pipeline_error.uri", "http://localhost:8080")
+        .config("spark.sql.catalog.data_pipeline_error.token", "")
     )
 
     spark = configure_spark_with_delta_pip(
