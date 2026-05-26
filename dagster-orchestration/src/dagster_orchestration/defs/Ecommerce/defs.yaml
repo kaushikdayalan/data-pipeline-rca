@@ -5,10 +5,10 @@ attributes:
   schema_name: bronze
   save_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/data_lake_error/bronze/tables
   sources: 
-    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/batch/error_dfs/users/valid_users.csv
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/batch/clean_dfs/users/users_full.csv
       table_name: users
     
-    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/batch/error_dfs/orders/orders_error.csv
+    - source_path: /Users/kaushik/projects/ai-data-pipeline-monitor/datasets/batch/clean_dfs/orders/orders_full.csv
       table_name: orders
 
 

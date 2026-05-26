@@ -1,4 +1,5 @@
 import pyspark.sql.functions as F
+from pyspark.sql.types import StructType, StructField, StringType
 from dagster_orchestration.spark import local_spark_resource
 from dataclasses import dataclass, asdict
 
@@ -13,17 +14,30 @@ class Incident:
     error: str
     stack_trace: str
     table_name: str
-    column_name: str
-    upstream_tables: str
-    downstream_tables: str
-    lineage: str
-    # job_sql_code: str
-    # recent_changes: str
+    column_name: str | None
+    upstream_tables: str | None
+    downstream_tables: str | None
+    lineage: str | None
 
 
 class IncidentReport:
     def __init__(self):
         self.incident_table = "data_pipeline_error.error.incident_logs"
+
+        self.schema = StructType(
+            [
+                StructField("batch_id", StringType(), True),
+                StructField("job_id", StringType(), True),
+                StructField("error_type", StringType(), True),
+                StructField("error", StringType(), True),
+                StructField("stack_trace", StringType(), True),
+                StructField("table_name", StringType(), True),
+                StructField("column_name", StringType(), True),
+                StructField("upstream_tables", StringType(), True),
+                StructField("downstream_tables", StringType(), True),
+                StructField("lineage", StringType(), True),
+            ]
+        )
 
     def add_incident(
         self,
@@ -33,16 +47,16 @@ class IncidentReport:
         error: str,
         stack_trace: str,
         table_name: str,
-        column_name: str,
-        upstream_tables: str,
-        downstream_tables: str,
-        lineage: str,
+        column_name: str | None,
+        upstream_tables: str | None,
+        downstream_tables: str | None,
+        lineage: str | None,
     ):
         incident = Incident(
             batch_id=batch_id,
             job_id=job_id,
             error_type=error_type,
-            error=error,
+            error=str(error),
             stack_trace=stack_trace,
             table_name=table_name,
             column_name=column_name,
@@ -56,7 +70,7 @@ class IncidentReport:
     def write_incident(self, incident: Incident):
         row = asdict(incident)
 
-        df = spark.createDataFrame([row])
+        df = spark.createDataFrame([row], schema=self.schema)
 
         df.write.format("delta").mode("append").saveAsTable(self.incident_table)
 

@@ -6,6 +6,7 @@ dependencies = [
     "dagster==1.12.21",
     "dagster-duckdb>=0.28.21",
     "delta-spark>=4.1.0",
+    "pandas>=2.3.3",
     "pyspark>=4.1.1",
     "ruff>=0.15.8",
 ]

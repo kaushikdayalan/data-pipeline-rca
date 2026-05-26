@@ -1,0 +1,25 @@
+batch_id,job_id,error_type,error,stack_trace,table_name,column_name,upstream_tables,downstream_tables,lineage,created_at
+2026-05-21_data_pipeline_error.bronze.orders,a10a4335-28e8-44d5-acdf-d29d97949286,data_pipeline_error.bronze.orders_ingestion_failure,"[NOT_COLUMN] Argument `col` should be a Column, got str.","Traceback (most recent call last):
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/src/dagster_orchestration/components/ecommerce.py"", line 48, in ingest
+    df = add_ingestion_metadata(
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/src/dagster_orchestration/pipelines/ingestion.py"", line 26, in add_ingestion_metadata
+    .withColumn(""batch_id"", batch_id)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/.venv/lib/python3.12/site-packages/pyspark/sql/classic/dataframe.py"", line 1643, in withColumn
+    raise PySparkTypeError(
+pyspark.errors.exceptions.base.PySparkTypeError: [NOT_COLUMN] Argument `col` should be a Column, got str.
+",data_pipeline_error.bronze.orders,,,cleaned_orders,,
+2026-05-21_data_pipeline_error.bronze.users,a10a4335-28e8-44d5-acdf-d29d97949286,data_pipeline_error.bronze.users_ingestion_failure,"[NOT_COLUMN] Argument `col` should be a Column, got str.","Traceback (most recent call last):
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/src/dagster_orchestration/components/ecommerce.py"", line 48, in ingest
+    df = add_ingestion_metadata(
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/src/dagster_orchestration/pipelines/ingestion.py"", line 26, in add_ingestion_metadata
+    .withColumn(""batch_id"", batch_id)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/kaushik/projects/ai-data-pipeline-monitor/dagster-orchestration/.venv/lib/python3.12/site-packages/pyspark/sql/classic/dataframe.py"", line 1643, in withColumn
+    raise PySparkTypeError(
+pyspark.errors.exceptions.base.PySparkTypeError: [NOT_COLUMN] Argument `col` should be a Column, got str.
+",data_pipeline_error.bronze.users,,,cleaned_users,,
+batch_001,job_orders_validation,negative,Amount has negative values in it.,,orders,amount,raw_orders,clean_orders,raw_orders -> orders -> clean_orders,
+batch_001,job_users_validation,null,Null values present in user_id,,users,user_id,raw_users,clean_users,raw_users -> users -> clean_users,
